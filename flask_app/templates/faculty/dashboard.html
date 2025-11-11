@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard{% endblock %}
+
+{% block content %}
+<h1>📚 My Tasks</h1>
+
+<div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+    <div class="card" style="text-align: center;">
+        <h3 id="pendingCount">-</h3>
+        <p style="color: #d68910;">Pending</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 id="progressCount">-</h3>
+        <p style="color: #1f618d;">In Progress</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 id="doneCount">-</h3>
+        <p style="color: #186a3b;">Completed</p>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>All Tasks</h2>
+        <button class="btn btn-secondary" onclick="loadTasks()">🔄 Refresh</button>
+    </div>
+    
+    <div id="tasksContainer" class="loading">Loading tasks...</div>
+</div>
+
+<div id="alertBox" class="alert" style="position: fixed; top: 20px; right: 20px; min-width: 300px; z-index: 1000;"></div>
+
+<style>
+.task-card {
+    background: #f7fafc;
+    border-left: 4px solid #cbd5e0;
+    padding: 1.5rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+
+.task-card:hover {
+    background: #edf2f7;
+    transform: translateX(4px);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 0.75rem;
+}
+
+.task-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.task-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.task-description {
+    color: #4a5568;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.task-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.3s;
+}
+
+.task-btn:hover {
+    transform: translateY(-2px);
+}
+
+.priority-high { border-left-color: #f56565; }
+.priority-medium { border-left-color: #ed8936; }
+.priority-low { border-left-color: #48bb78; }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/faculty.js') }}"></script>
+<script>
+    // Load tasks on page load
+    loadTasks();
+    
+    // Auto-refresh every 60 seconds
+    setInterval(loadTasks, 60000);
+</script>
+{% endblock %}

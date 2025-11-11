@@ -1,0 +1,26 @@
+# Makefile for Backend C Library
+# Compiles backend_interface.c into a shared library for Flask
+
+CC = gcc
+CFLAGS = -shared -fPIC -O2 -Wall
+LIBS = -lsqlite3
+TARGET = backend.so
+SOURCE = backend_interface.c
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCE)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCE) $(LIBS)
+	@echo "✅ Compiled $(TARGET) successfully!"
+	@echo "📋 To use in Flask: ctypes.CDLL('./backend_c/backend.so')"
+
+clean:
+	rm -f $(TARGET)
+	@echo "🧹 Cleaned build artifacts"
+
+test:
+	@echo "🧪 Testing compilation..."
+	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCE) $(LIBS)
+	@echo "✅ Build test passed!"
+
+.PHONY: all clean test

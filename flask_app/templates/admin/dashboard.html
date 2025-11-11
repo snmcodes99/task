@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>👨‍💼 Admin Dashboard</h1>
+
+<div id="stats" class="grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+    <div class="card" style="text-align: center;">
+        <h3 id="totalFaculty">-</h3>
+        <p style="color: #718096;">Total Faculty</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 id="activeTasks">-</h3>
+        <p style="color: #718096;">Active Tasks</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3 id="avgTasks">-</h3>
+        <p style="color: #718096;">Avg Tasks/Faculty</p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+    <div class="card">
+        <h2>➕ Add Department</h2>
+        <div class="form-group">
+            <input type="text" id="deptName" placeholder="Department name">
+        </div>
+        <button class="btn" onclick="addDepartment()">Add Department</button>
+    </div>
+    
+    <div class="card">
+        <h2>👤 Add Faculty</h2>
+        <div class="form-group">
+            <input type="text" id="facultyName" placeholder="Faculty name">
+        </div>
+        <div class="form-group">
+            <input type="email" id="facultyEmail" placeholder="Email">
+        </div>
+        <div class="form-group">
+            <input type="password" id="facultyPassword" placeholder="Password">
+        </div>
+        <div class="form-group">
+            <select id="facultyDept">
+                <option value="">Select Department</option>
+            </select>
+        </div>
+        <button class="btn btn-secondary" onclick="addFaculty()">Add Faculty</button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📋 Assign Task (Auto-Balanced)</h2>
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+        <div>
+            <div class="form-group">
+                <input type="text" id="taskTitle" placeholder="Task title">
+            </div>
+            <div class="form-group">
+                <textarea id="taskDesc" placeholder="Task description" rows="3"></textarea>
+            </div>
+        </div>
+        <div>
+            <div class="form-group">
+                <select id="taskDept">
+                    <option value="">Select Department</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select id="taskPriority">
+                    <option value="1">Low Priority</option>
+                    <option value="2">Medium Priority</option>
+                    <option value="3" selected>High Priority</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <button class="btn" onclick="assignTask()">Assign to Least Loaded Faculty</button>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <h2>🏢 Organization Hierarchy</h2>
+    <button class="btn btn-secondary" onclick="loadHierarchy()" style="margin-bottom: 1rem;">Refresh Hierarchy</button>
+    <div id="hierarchy" class="loading">Loading...</div>
+</div>
+
+<div id="alertBox" class="alert" style="position: fixed; top: 20px; right: 20px; min-width: 300px; z-index: 1000;"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>
+    loadDepartments();
+    loadStats();
+    loadHierarchy();
+    setInterval(loadStats, 30000);
+</script>
+{% endblock %}
